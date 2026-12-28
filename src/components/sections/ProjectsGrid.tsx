@@ -2,6 +2,7 @@
 import { projects } from '../../data/projects'
 import ProjectCard from '../ProjectCard'
 
+/** Landing page grid of every project, in the order of the `projects` array. */
 export default function ProjectsGrid() {
   return (
     <section>

@@ -8,6 +8,10 @@ interface ProjectCardProps {
   project: Project
 }
 
+/**
+ * Project summary card for the landing page grid. The whole card links to the
+ * project's detail page.
+ */
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Link
@@ -24,6 +28,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           />
         </div>
         <CardContent className="p-5">
+          {/* Plain h3 rather than shadcn's CardHeader/CardTitle, to keep the layout flexible. */}
           <h3 className="mb-1 text-base font-semibold text-foreground">
             {project.title}
           </h3>
@@ -31,6 +36,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             {project.description}
           </p>
           <div className="mb-3 flex flex-wrap gap-1.5">
+            {/* Only the first four; the detail page lists the full stack. */}
             {project.stack.slice(0, 4).map((tech) => (
               <Badge key={tech} variant="secondary" className="text-xs">
                 {tech}

@@ -7,12 +7,14 @@ import { getProjectBySlug, getAdjacentProjects } from '../../data/projects'
 export const Route = createFileRoute('/projects/$slug')({
   loader: ({ params }) => {
     const project = getProjectBySlug(params.slug)
+    // Handled by `notFoundComponent` on the root route.
     if (!project) throw notFound()
     return project
   },
   component: ProjectDetail,
 })
 
+/** Case-study page for a single project (`/projects/$slug`). */
 function ProjectDetail() {
   const project = Route.useLoaderData()
   const { prev, next } = getAdjacentProjects(project.slug)
@@ -45,6 +47,7 @@ function ProjectDetail() {
         </a>
       </div>
 
+      {/* The first image is the hero above; the rest go in a gallery. */}
       {project.images.length > 1 && (
         <div className="mb-8 grid grid-cols-2 gap-4">
           {project.images.slice(1).map((src, i) => (

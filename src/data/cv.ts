@@ -1,10 +1,14 @@
 // src/data/cv.ts
+//
+// Typed CV content, derived from `cv.md` in the repo root. Components read from
+// here instead of hardcoding text, so edit this file to change the site's copy.
 
 export interface ExperienceEntry {
   company: string
   role: string
   location: string
   period: string
+  /** One sentence for the timeline. */
   description: string
 }
 
@@ -12,14 +16,18 @@ export interface CV {
   name: string
   title: string
   location: string
+  /** One-line bio shown in the hero. */
   tagline: string
   contact: {
     email: string
     github: string
     linkedin: string
   }
+  /** Paragraph shown in the About section. */
   summary: string
+  /** Reverse-chronological. */
   experience: ExperienceEntry[]
+  /** Category name → technologies, rendered in insertion order. */
   skills: Record<string, string[]>
   education: {
     institution: string

@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { projects } from '../data/projects'
 import ThemeToggle from './ThemeToggle'
 
+/** Sticky site-wide header, rendered on every page by the root route. */
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--header-bg)] px-4 backdrop-blur-lg">
@@ -25,6 +26,7 @@ export default function Header() {
           >
             Home
           </Link>
+          {/* There is no projects index page, so this opens the first project. */}
           <Link
             to="/projects/$slug"
             params={{ slug: projects[0].slug }}

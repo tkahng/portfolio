@@ -1,6 +1,7 @@
 // src/components/Footer.tsx
 import { cv } from '../data/cv'
 
+/** Site-wide footer, rendered on every page by the root route. */
 export default function Footer() {
   const year = new Date().getFullYear()
 
