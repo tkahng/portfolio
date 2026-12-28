@@ -1,6 +1,10 @@
 // src/components/sections/Experience.tsx
 import { cv } from '../../data/cv'
 
+/**
+ * Landing page work history as a vertical timeline. Entries stay to one
+ * sentence each; detailed contributions live on the project detail pages.
+ */
 export default function Experience() {
   return (
     <section>
@@ -12,6 +16,7 @@ export default function Experience() {
               key={`${entry.company}-${entry.period}`}
               className="mb-8 ml-6 last:mb-0"
             >
+              {/* Timeline dot, centered on the list's left border. */}
               <span
                 aria-hidden="true"
                 className="absolute -left-2 flex h-4 w-4 items-center justify-center rounded-full border border-border bg-muted"

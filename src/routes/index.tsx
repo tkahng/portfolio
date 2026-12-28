@@ -9,6 +9,7 @@ import ContactCTA from '../components/sections/ContactCTA'
 
 export const Route = createFileRoute('/')({ component: LandingPage })
 
+/** Landing page (`/`): the six sections, top to bottom. */
 function LandingPage() {
   return (
     <main className="page-wrap space-y-8 px-4 pb-8 pt-14">

@@ -1,6 +1,7 @@
 // src/components/sections/About.tsx
 import { cv } from '../../data/cv'
 
+/** Landing page card showing the CV summary. */
 export default function About() {
   return (
     <section className="island-shell px-6 py-8 sm:px-8">

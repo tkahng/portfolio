@@ -2,6 +2,7 @@
 import { cv } from '../../data/cv'
 import { Badge } from '../ui/badge'
 
+/** Landing page tech badges, one group per category in `cv.skills`. */
 export default function Skills() {
   return (
     <section>

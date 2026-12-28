@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 
+/** `auto` follows the operating system's color scheme. */
 type ThemeMode = 'light' | 'dark' | 'auto'
 
+/** Reads the saved mode, falling back to `auto` on the server or if unset. */
 function getInitialMode(): ThemeMode {
   if (typeof window === 'undefined') {
     return 'auto'
@@ -15,6 +17,10 @@ function getInitialMode(): ThemeMode {
   return 'auto'
 }
 
+/**
+ * Applies a mode to the <html> element. Keep in sync with THEME_INIT_SCRIPT in
+ * `src/routes/__root.tsx`, which does the same before first paint.
+ */
 function applyThemeMode(mode: ThemeMode) {
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
   const resolved = mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode
@@ -31,7 +37,10 @@ function applyThemeMode(mode: ThemeMode) {
   document.documentElement.style.colorScheme = resolved
 }
 
+/** Header button that cycles light → dark → auto and saves the choice. */
 export default function ThemeToggle() {
+  // Start from `auto` so the server and client markup match; the saved mode is
+  // read after mount.
   const [mode, setMode] = useState<ThemeMode>('auto')
 
   useEffect(() => {
@@ -40,6 +49,7 @@ export default function ThemeToggle() {
     applyThemeMode(initialMode)
   }, [])
 
+  // In auto mode, follow system color scheme changes while the page is open.
   useEffect(() => {
     if (mode !== 'auto') {
       return

@@ -3,6 +3,7 @@ import { cv } from '../../data/cv'
 import { Button } from '../ui/button'
 import { Github, Linkedin, Mail } from 'lucide-react'
 
+/** Closing landing page section. Links only; there is no contact form. */
 export default function ContactCTA() {
   return (
     <section className="island-shell px-6 py-10 text-center sm:px-10">

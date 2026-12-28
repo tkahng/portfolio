@@ -1,20 +1,35 @@
 // src/data/projects.ts
+//
+// Typed project content for the landing page grid and `/projects/$slug` pages.
+// To add a project, put its images in `public/projects/` and add an entry below.
 
 export interface Project {
+  /** Unique URL key, e.g. `builderful` for `/projects/builderful`. */
   slug: string
   title: string
+  /** One sentence for the grid card. */
   description: string
+  /**
+   * Public URL paths, e.g. `/projects/builderful.png`. The first is the card
+   * and hero image; the rest form a gallery on the detail page.
+   */
   images: string[]
   role: string
   company: string
   period: string
+  /** One paragraph on what was broken or missing. */
   problem: string
+  /** Bullet points on what was built. */
   contributions: string[]
+  /** Tech tags. The grid card shows only the first four. */
   stack: string[]
+  /** Live site or product page. */
   url?: string
+  /** Source code. */
   repository?: string
 }
 
+/** Array order sets both the grid order and the prev/next navigation. */
 export const projects: Project[] = [
   {
     slug: 'garden',
@@ -240,6 +255,10 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug)
 }
 
+/**
+ * Returns a project's neighbors for prev/next navigation. Does not wrap around:
+ * the first project has no `prev` and the last has no `next`.
+ */
 export function getAdjacentProjects(slug: string): {
   prev: Project | null
   next: Project | null

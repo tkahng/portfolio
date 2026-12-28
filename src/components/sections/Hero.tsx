@@ -3,6 +3,10 @@ import { cv } from '../../data/cv'
 import { Button } from '../ui/button'
 import { Github, Linkedin, Mail } from 'lucide-react'
 
+/**
+ * Landing page intro: name, title, tagline and contact links. This is the only
+ * section that animates on mount (`rise-in`).
+ */
 export default function Hero() {
   return (
     <section className="island-shell rise-in relative overflow-hidden px-6 py-10 text-center sm:px-10 sm:py-14">

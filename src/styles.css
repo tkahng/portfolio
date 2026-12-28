@@ -49,6 +49,7 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* shadcn design tokens (light). Overridden by .dark below. */
 :root {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
@@ -90,6 +91,7 @@
     --header-bg:      oklch(0.985 0 0 / 84%);
 }
 
+/* Dark tokens. ThemeToggle and the root route's init script set this class. */
 .dark {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
@@ -190,16 +192,19 @@ pre code {
   color: oklch(0.985 0 0);
 }
 
+/* Centered page column. */
 .page-wrap {
   width: min(1080px, calc(100% - 2rem));
   margin-inline: auto;
 }
 
+/* Card surface used by most sections. */
 .island-shell {
   background: var(--card);
   box-shadow: 0 4px 16px oklch(0 0 0 / 5%);
 }
 
+/* Project card with a hover lift. */
 .feature-card {
   background: var(--card);
   box-shadow:
@@ -222,6 +227,7 @@ a {
     transform 180ms ease;
 }
 
+/* Small uppercase label above headings and content. */
 .island-kicker {
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -230,6 +236,7 @@ a {
   color: var(--muted-foreground);
 }
 
+/* Header link with an underline that grows on hover or when active. */
 .nav-link {
   position: relative;
   text-decoration: none;
@@ -259,6 +266,7 @@ a {
   transform: scaleX(1);
 }
 
+/* Entrance animation, used only by the hero. */
 .rise-in {
   animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
